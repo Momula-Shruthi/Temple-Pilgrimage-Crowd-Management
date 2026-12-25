@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dev Darshan – Gujarat Sacred Temple Portal</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- floating petals canvas -->
+<canvas id="ptcl" class="ptcl-canvas"></canvas>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="loginPage" class="page active">
+
+  <!-- full-bleed temple photo behind everything -->
+  <div class="login-photobg" id="loginPhotoBg"></div>
+  <!-- warm gradient wash -->
+  <div class="login-wash"></div>
+
+  <div class="login-shell">
+
+    <!-- ===== LEFT PANEL ===== -->
+    <div class="lp-left">
+      <div class="lp-left-inner">
+
+        <!-- animated rangoli / mandala -->
+        <div class="rangoli">
+          <svg class="rangoli-svg" viewBox="0 0 260 260">
+            <!-- outer petals -->
+            <g opacity=".35" stroke="#e07020" stroke-width="0.8" fill="none">
+              <circle cx="130" cy="130" r="120"/>
+              <circle cx="130" cy="130" r="95"/>
+              <circle cx="130" cy="130" r="70"/>
+              <circle cx="130" cy="130" r="45"/>
+              <circle cx="130" cy="130" r="22"/>
+            </g>
+            <!-- 8 petal arcs -->
+            <g fill="#f08030" opacity=".18">
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(0 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(45 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(90 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(135 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(180 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(225 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(270 130 130)"/>
+              <ellipse cx="130" cy="48"  rx="14" ry="38" transform="rotate(315 130 130)"/>
+            </g>
+            <!-- inner star -->
+            <path d="M130 90 L138 118 L168 118 L144 135 L153 163 L130 147 L107 163 L116 135 L92 118 L122 118 Z" fill="#e07020" opacity=".55"/>
+            <!-- diya flame in centre -->
+            <ellipse cx="130" cy="142" rx="13" ry="5" fill="#e07020" opacity=".4"/>
+            <path d="M118 138 Q124 128 130 126 Q136 128 142 138 Q136 144 130 144 Q124 144 118 138Z" fill="#d4820a"/>
+            <line x1="130" y1="126" x2="130" y2="108" stroke="#f5c030" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="130" cy="106" rx="4" ry="6" fill="#ffee44" opacity=".9"/>
+            <ellipse cx="130" cy="103" rx="2.5" ry="4" fill="#ff9900" opacity=".7"/>
+          </svg>
+          <div class="rangoli-ring rr1"></div>
+          <div class="rangoli-ring rr2"></div>
+        </div>
+
+        <h1 class="brand-title">Dev Darshan</h1>
+        <p class="brand-tagline">Gujarat Pilgrimage Portal</p>
+        <p class="brand-desc">One platform for pilgrims, police &amp; temple authorities — crowd intelligence, bookings, safety and heritage.</p>
+
+        <!-- temple thumbnails -->
+        <div class="thumb-row">
+          <div class="thumb-card" onclick="setLoginBg('somnath')">
+            <img id="th-somnath" src="" alt="Somnath"/>
+            <span>Somnath</span>
+          </div>
+          <div class="thumb-card" onclick="setLoginBg('dwaraka')">
+            <img id="th-dwaraka" src="" alt="Dwaraka"/>
+            <span>Dwaraka</span>
+          </div>
+          <div class="thumb-card" onclick="setLoginBg('ambaji')">
+            <img id="th-ambaji" src="" alt="Ambaji"/>
+            <span>Ambaji</span>
+          </div>
+          <div class="thumb-card" onclick="setLoginBg('pavagadh')">
+            <img id="th-pavagadh" src="" alt="Pavagadh"/>
+            <span>Pavagadh</span>
+          </div>
+        </div>
+
+        <!-- trust badges -->
+        <div class="trust-row">
+          <span class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l1.5 4.5H14l-3.7 2.7 1.4 4.5L8 10.2l-3.7 2.5 1.4-4.5L2 5.5h4.5z"/></svg>4 Sacred Sites</span>
+          <span class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s6-3 6-7.5V3L8 1 2 3v3.5C2 11 8 14 8 14z"/></svg>Govt. Portal</span>
+          <span class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><polyline points="8 5 8 8 10 10"/></svg>Live Data</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RIGHT PANEL (login form) ===== -->
+    <div class="lp-right">
+      <div class="login-card">
+
+        <!-- card top accent bar -->
+        <div class="lcard-accent"></div>
+
+        <div class="lcard-head">
+          <div class="lcard-diya">
+            <svg viewBox="0 0 56 70"><ellipse cx="28" cy="56" rx="20" ry="8" fill="#e07020" opacity=".18"/><path d="M10 50 Q17 36 28 33 Q39 36 46 50 Q36 57 28 57 Q20 57 10 50Z" fill="#d4820a"/><path d="M28 33 Q26 23 28 11 Q29 6 28 2" stroke="#f5c030" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="28" cy="5" rx="4" ry="7" fill="#ffee44" opacity=".95"/><ellipse cx="28" cy="2" rx="2.5" ry="4.5" fill="#ff9900" opacity=".7"/><ellipse cx="28" cy="-1" rx="1.5" ry="3" fill="#ffcc00" opacity=".5"/></svg>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to access Dev Darshan</p>
+        </div>
+
+        <!-- role selector -->
+        <div class="role-selector">
+          <button class="role-btn active" onclick="switchRole(this,'pilgrim')">
+            <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="role-lbl">Pilgrim</span>
+          </button>
+          <button class="role-btn" onclick="switchRole(this,'police')">
+            <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="role-lbl">Police</span>
+          </button>
+          <button class="role-btn" onclick="switchRole(this,'authority')">
+            <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <span class="role-lbl">Authority</span>
+          </button>
+        </div>
+
+        <!-- PILGRIM OTP form -->
+        <div id="flPilgrim" class="fblock">
+          <div id="stepMobile">
+            <div class="fg">
+              <label>Mobile Number</label>
+              <div class="irow"><input type="tel" id="pMobile" placeholder="+91 XXXXX XXXXX" maxlength="13"/><button class="botp" onclick="sendOTP()">Send OTP</button></div>
+              <span class="fhint">A 6-digit OTP will be sent to your mobile</span>
+            </div>
+          </div>
+          <div id="stepOTP" style="display:none">
+            <div class="fg">
+              <label>Enter 6-Digit OTP</label>
+              <div class="otprow">
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,0)"/>
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,1)"/>
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,2)"/>
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,3)"/>
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,4)"/>
+                <input type="text" class="ob" maxlength="1" oninput="omv(this,5)"/>
+              </div>
+              <span class="fhint">Demo OTP: <strong id="otpShow" style="color:#c8620a"></strong></span>
+            </div>
+            <button class="bprim bfull" onclick="verifyOTP()">Verify &amp; Login</button>
+            <p class="resend-lnk" onclick="resendOTP()">Resend OTP</p>
+          </div>
+        </div>
+
+        <!-- POLICE form -->
+        <div id="flPolice" class="fblock" style="display:none">
+          <div class="fg"><label>Police Badge / Login Number</label><input type="text" id="polBadge" placeholder="e.g. POL001"/></div>
+          <div class="fg"><label>Password</label><input type="password" id="polPass" placeholder="Enter password"/></div>
+          <button class="bprim bfull" onclick="staffLogin('police')">Login to Portal</button>
+          <p class="fhint" style="text-align:center;margin-top:.5rem">Demo: <b>POL001</b> / <b>police123</b></p>
+        </div>
+
+        <!-- AUTHORITY form -->
+        <div id="flAuth" class="fblock" style="display:none">
+          <div class="fg"><label>Authority Login Number</label><input type="text" id="authId" placeholder="e.g. AUTH001"/></div>
+          <div class="fg"><label>Authority Code</label><input type="password" id="authCode" placeholder="Enter authority code"/></div>
+          <button class="bprim bfull" onclick="staffLogin('authority')">Login to Portal</button>
+          <p class="fhint" style="text-align:center;margin-top:.5rem">Demo: <b>AUTH001</b> / <b>auth123</b></p>
+        </div>
+
+        <div class="lcard-footer">Gujarat Temple &amp; Pilgrimage Management Authority</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== TEMPLE SELECT PAGE ========== -->
+<div id="templePage" class="page">
+  <div class="pbg" id="tselBg"></div>
+  <nav class="nav">
+    <div class="nl"><svg class="nstar" viewBox="0 0 32 32"><path d="M16 2l3.5 9.5L29 12l-7.5 6.5L24 29l-8-5-8 5 2.5-10.5L2 12l9.5-.5z" fill="#e07020"/></svg><span class="nbrand">Dev Darshan</span></div>
+    <div class="nr"><span class="nuser" id="nu1"></span><button class="bnav" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</button></div>
+  </nav>
+  <div class="cnt">
+    <div class="shead"><h2 class="ph">Choose Your Temple</h2><p class="ps">Select from Gujarat's most sacred shrines</p></div>
+    <div class="tgrid">
+      <div class="tc" onclick="selectTemple('somnath')"><img id="ti-somnath" class="tcimg" src="" alt="Somnath"/><div class="tco"><h3>Somnath</h3><p>Prabhas Patan, Gir Somnath</p><span class="bdg gbd">Jyotirlinga</span></div></div>
+      <div class="tc" onclick="selectTemple('dwaraka')"><img id="ti-dwaraka" class="tcimg" src="" alt="Dwaraka"/><div class="tco"><h3>Dwaraka</h3><p>Dwarka, Gujarat</p><span class="bdg bbd">Char Dham</span></div></div>
+      <div class="tc" onclick="selectTemple('ambaji')"><img id="ti-ambaji" class="tcimg" src="" alt="Ambaji"/><div class="tco"><h3>Ambaji</h3><p>Ambaji, Banaskantha</p><span class="bdg rbd">Shakti Peeth</span></div></div>
+      <div class="tc" onclick="selectTemple('pavagadh')"><img id="ti-pavagadh" class="tcimg" src="" alt="Pavagadh"/><div class="tco"><h3>Pavagadh</h3><p>Halol, Panchmahal</p><span class="bdg rbd">Shakti Peeth</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD PAGE ========== -->
+<div id="dashPage" class="page">
+  <div class="pbg" id="dashBg"></div>
+  <nav class="nav">
+    <div class="nl"><button class="bnav" onclick="showPage('templePage')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back</button><span class="nbrand" id="dashLbl">Dashboard</span></div>
+    <div class="nr"><span class="nuser" id="nu2"></span><button class="bnav" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</button></div>
+  </nav>
+  <div class="hero-sect"><img class="himg" id="himg" src="" alt="Temple"/><div class="hgrad"><h2 id="hname">Temple</h2><p id="hloc">Location</p><div class="hline"></div></div></div>
+  <div class="cnt"><h3 class="ph" style="margin-top:.5rem">Select a Service</h3><div class="ogrid" id="ogrid"></div></div>
+</div>
+
+<!-- ========== FEATURE PAGE ========== -->
+<div id="featurePage" class="page">
+  <div class="pbg" id="featBg"></div>
+  <nav class="nav">
+    <div class="nl"><button class="bnav" onclick="showPage('dashPage')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Dashboard</button><span class="nbrand" id="featLbl">Feature</span></div>
+    <div class="nr"><button class="bnav" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</button></div>
+  </nav>
+  <div class="cnt" id="fcnt"></div>
+</div>
+
+<script src="images.js"></script>
+<script src="dataset.js"></script>
+<script src="db.js"></script>
+<script src="ml.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
